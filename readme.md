@@ -17,6 +17,7 @@ A collection of skills for AI coding agents (Claude Code, Cursor, etc.) that ext
 | [product-shaping](skills/product-shaping/) | Guided process for shaping product ideas and specs by surfacing unknowns through research, brainstorm, prototypes, and interviews before anything gets built |
 | [tvmaze-series-tracker](skills/tvmaze-series-tracker/) | Track favorite TV shows via TVmaze: confirm-before-add (poster + synopsis), list/upcoming, silent daily air-day alerts |
 | [feature-video](skills/feature-video/) | Ship a 30–60 s feature demo MP4 from real Playwright UI captures, project brand config, and Remotion (brief → storyboard → QA contact sheet → render) |
+| [city-map-posters](skills/city-map-posters/) | Render print-ready city map posters from real OpenStreetMap data in the GTA 6 map palette (after @juliusgehrig): water gradient, Overture buildings, optional terrain, Spanish title/coords frame |
 
 ## Installation
 
