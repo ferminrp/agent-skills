@@ -1,0 +1,10 @@
+osmnx>=2.0
+geopandas
+shapely>=2.0
+matplotlib
+scipy
+numpy
+pillow
+pyproj
+pyarrow
+requests
