@@ -16,7 +16,7 @@ Objetivo: un PNG que se entienda en 3 segundos en el celular, con datos reales, 
 Jerarquía por peso + tamaño + color, no sólo tamaño.
 
 ## 3. Tipografía
-- Sans moderna con pesos estáticos: **Pretendard** (en el box); fallback DejaVu Sans. Nada de fuentes variables en matplotlib (ignora el peso).
+- Sans moderna con pesos estáticos: **Pretendard** si está instalada: `xchart.py` la busca en `$FINANZAS_AR_FONT_DIR` (una o varias carpetas con los `.otf`/`.ttf`), luego `~/.finanzas-ar/fonts`; si no la encuentra usa **DejaVu Sans** (viene con matplotlib). Nada de fuentes variables en matplotlib (ignora el peso).
 - Tamaños a 1600 px (v2): título 18 pt, número grande 30, subtítulo 12, ejes 12–12.5, etiquetas 11.5, footer 9.5. A 390 px el footer queda chico (≈6 px): es aceptable porque se lee al abrir la imagen; todo lo demás tiene que leerse sin abrirla.
 - Números con el mismo formato en todo el gráfico (1 decimal para %, 2 para r).
 
@@ -61,8 +61,12 @@ Basado en la skill stageshow de Benji Taylor, MIT (SKILL.md, references/craft.md
 **No aplican a estáticos:** todo motion.md/choreography (springs, entradas, loops, "dibujar el chart de izquierda a derecha", scrub con hairline), cursores, crop/bleed de ventanas y dispositivos (un gráfico no se recorta: cortar datos miente), satélites a caballo del borde del héroe, chrome/íconos/avatares, `compact` como rediseño responsive (X no tiene breakpoints; sí se puede hacer una versión 4:5 aparte), herramientas film.mjs/--gate (las reemplaza `phone_sheet` + mirar la imagen).
 
 ## Helper
-`xchart.py` (v2; v1 en `xchart_v1.py`): `figure(theme, size, plot_box)` → `(fig, ax)` con suelo + panel; `stat(fig, valor, caption)` número grande; `phone_sheet(paths, out, 390)` preview celular; `label(ax, x, y, texto)` para etiquetas directas; `finish(fig, ax, title, subtitle, source, out)` agrega título, subtítulo, footer y handle y guarda el PNG.
-Ejemplos v3 (claro): `corr_v3.py` → `correlacion-ypf-pampa-v3.png`, `curva_v3.py` → `curva-soberanos-v3.png`, `phone-preview-v3.png`. v2 (oscuro): `corr_v2.py` → `correlacion-ypf-pampa-v2.png`, `curva_v2.py` → `curva-soberanos-v2.png`, preview `phone-preview.png`. v1: `corr.py` → `correlacion-ypf-pampa.png`, `bonds.py` + `curva.py` → `curva-soberanos.png`.
+`scripts/xchart.py`:
+- `figure(theme="light", size="landscape", plot_box=None)` → `(fig, ax)` con suelo + panel.
+- `stat(fig, value, caption, x=None, y=None, ha="right")` → el número grande.
+- `label(ax, x, y, text, color=None, dx=6, dy=0, **kw)` → etiqueta directa.
+- `finish(fig, title, subtitle="", source="", out="chart.png", handle=HANDLE)` → título, subtítulo, footer (fuente + handle de `FINANZAS_AR_HANDLE`), guarda el PNG y devuelve `out`.
+- `phone_sheet(paths, out, width=390)` → hoja de preview a ancho de celular.
 
 ## De dónde salió cada idea (skills instaladas)
 - **apple-design**: jerarquía con peso+tamaño+leading; tracking/leading según tamaño; "Simplicity, not minimalism" (cada elemento se gana su lugar, a veces sumar contexto simplifica → anotar último valor); claridad por orden/espaciado/contraste; paletas que funcionan en claro y oscuro; "Craft: nada es aleatorio".
