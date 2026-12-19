@@ -1,4 +1,9 @@
 # Changelog
+## 1.9.0 — 2026-12-19
+- Added datosgobar (v1): portal nacional de datos abiertos datos.gob.ar, relaunched 2026-12-18 on CKAN 2.11.5. CKAN Action API https://datos.gob.ar/api/3/action (status_show, organization_list, group_list, package_search, package_show, resource_show, datastore_search) and Series de Tiempo API https://apis.datos.gob.ar/series/api (/search/, /series/). Public, no auth. Verified live 2026-12-19: 1212 datasets, 45 organismos; datastore_search works even when datastore_active is false.
+- Caveats: Python urllib default User-Agent gets HTTP 403 (curl OK); large package_search responses can be truncated (rows ≤ 25–50); datastore can lag the CSV; series lag ~2–3 months (IPC to 2026-10, daily FX to 2026-09/10); /search ranking weak and ignores dataset_id/ids. datastore_search_sql unverified.
+- Routing: new rows for the national open-data catalog, long official historical series (fallback indec/bcra/argentinadatos) and public finances (recaudación, presupuesto, deuda).
+
 ## 1.8.0 — 2026-11-04
 - Added chart style: references/charts.md (guidelines for presentable X/Twitter charts, light mode, adapted from stageshow) and scripts/xchart.py helper (figure/label/stat/finish/phone_sheet). New rule in SKILL.md.
 
@@ -22,7 +27,7 @@
 ## 1.4.0 — 2026-10-28
 - Added loguitos (v1): Argentine provider logos and flags, public, no auth. GET https://loguitos.app/api/logos (q, domain, category, limit ≤200, offset); returns Google/DDG favicon URLs and flag SVGs. No size/format/dark params. Verified live 2026-10-28 (Galicia, Mercado Pago, Binance, Ripio, BBVA, AR flag).
 - Rule: visual pieces (dashboards, Pages, charts) that need provider logos use loguitos; if missing, initials or plain text, never an invented logo. Routing row for logos.
-- Polymarket: every polymarket.com link shown (chat, Pages, alerts, recipes) carries `via=oraculo.ar` (`?`/`&`). Updated references/polymarket.md (Links section), SKILL.md rule, and the getting-started Polymarket recipe alert link (that recipe is not part of this skill; the rule lives in references/polymarket.md "Links (attribution)" and SKILL.md).
+- Polymarket: every polymarket.com link shown (chat, Pages, alerts, recipes) carries `via=oraculo.ar` (`?`/`&`). Updated references/polymarket.md (Links section), SKILL.md rule, and the getting-started Polymarket recipe alert link.
 ## 1.3.0 — 2026-10-28
 - Added polymarket (v1): public prediction-market reads, no auth. Gamma (events/markets by slug, public-search), CLOB (midpoint, price, spread, last-trade-price, book, batch midpoints/prices, prices-history), Data API (v2/prices-history, oi, holders, trades). All dry-run live 2026-10-28.
 - Notes: outcomes/outcomePrices/clobTokenIds are JSON strings; CLOB history `market` = token id; Cloudflare IP throttling (Gamma /events 500 req/10s, CLOB /prices-history 1,000/10s).

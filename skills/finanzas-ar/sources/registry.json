@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "registry_version": "1.8.0",
-  "updated": "2026-11-04",
+  "registry_version": "1.9.0",
+  "updated": "2026-12-19",
   "sources": [
     {
       "id": "data912",
@@ -153,6 +153,20 @@
       "endpoints": "references/gallo.md",
       "added": "2026-11-04",
       "verified": "2026-11-04"
+    },
+    {
+      "id": "datosgobar",
+      "version": "1",
+      "base_url": "https://datos.gob.ar/api/3/action",
+      "extra_base_urls": [
+        "https://apis.datos.gob.ar/series/api",
+        "https://infra.datos.gob.ar"
+      ],
+      "kind": "rest",
+      "auth": "none (send a User-Agent; Python urllib default UA gets 403)",
+      "endpoints": "references/datosgobar.md",
+      "added": "2026-12-19",
+      "verified": "2026-12-19"
     }
   ]
 }
