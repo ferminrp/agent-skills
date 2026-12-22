@@ -27,6 +27,9 @@ Sources live in `sources/registry.json`; details per source in `references/<id>.
 | UVA, riesgo país | argentinadatos `/finanzas/indices/*` | monitorargy MCP |
 | Plazo fijo, FCI, wallet yields, UVA mortgages | argentinadatos `/finanzas/tasas`, `/fci`, `/rendimientos`, `/creditos` | — |
 | Reserves, base monetaria, BCRA rates | bcra `estadisticas/v4.0/Monetarias` | monitorargy MCP |
+| Balance cambiario mensual (cuenta corriente, bienes, servicios, cuenta financiera, variación de reservas; millones de USD, desde 2003-01) | bcra `indicadorescambiarios/v1/balance?periodo=YYYYMM` | bcra `indicadorescambiarios/v1/sectores` (un mes más fresco), then datosgobar series |
+| Mercado de cambios mensual por concepto (resultado, bienes, servicios, cuenta financiera) | bcra `indicadorescambiarios/v1/mercado?periodo=YYYYMM` | bcra `indicadorescambiarios/v1/sectores` |
+| Mercado de cambios / balance por sector (códigos de sector 0 = total, 1–29) | bcra `indicadorescambiarios/v1/sectores?periodo=YYYYMM&codigoSector=` (montos en USD) | — |
 | Macro (EMAE, salarios, empleo, fiscal), release calendar | monitorargy MCP | bcra |
 | Catálogo oficial de datos abiertos nacionales (buscar datasets/recursos por tema u organismo; 1212 datasets, 45 organismos, CKAN 2.11) | datosgobar CKAN `/package_search`, `/package_show` | bajar CSV de `infra.datos.gob.ar` |
 | Series históricas largas oficiales (IPC, tipo de cambio, reservas, UVA, fiscal IMIG, recaudación, deuda, energía) | datosgobar Series `/series/?ids=` (buscar id con `/search/?q=`) | indec / bcra / argentinadatos (más frescas) |
@@ -72,6 +75,7 @@ Sources live in `sources/registry.json`; details per source in `references/<id>.
 - Real-time quotes (dólar, reales con PIX, cripto): always name the app/provider each price comes from (e.g. "Belo vía comparadolar", "Binance vía criptoya"); when several options exist, list the best few by ask (to buy) / bid (to sell) instead of a single number; cite source + Buenos Aires time; skip or flag stale quotes.
 - indec: max 1000 rows per call; paginate with limit/offset ordered by the full key; `observaciones`/`*_null` carry INDEC signs (* provisorio, s secreto…). `/indice_salarios.valor` is a string with decimal comma. Only the Bearer header is needed.
 - data912 is delayed (~20 min). BCRA v3 is deprecated (410): use v4.
+- bcra indicadorescambiarios (balance cambiario / mercado de cambios, monthly `periodo=YYYYMM`): unpublished months return 200 with all montos 0.0 (/balance, /mercado) or `[]` (/sectores) — treat as not published, never as zero. /balance and /mercado in millones de USD, /sectores in USD. /sectores/maestro (sector names) was failing (500) on 2026-12-22.
 - datosgobar: Python urllib default User-Agent gets 403 (send a UA; curl is fine); large CKAN `package_search` responses can arrive truncated (use rows ≤ 25–50, retry); series lag ~2–3 months, so check the last date.
 - If a source fails, use the fallback and say so.
 - MCP sources: POST JSON-RPC with `Accept: application/json, text/event-stream`.

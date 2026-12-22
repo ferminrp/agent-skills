@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "registry_version": "1.9.0",
-  "updated": "2026-12-19",
+  "registry_version": "1.10.0",
+  "updated": "2026-12-22",
   "sources": [
     {
       "id": "data912",
@@ -59,12 +59,12 @@
     },
     {
       "id": "bcra",
-      "version": "2",
+      "version": "3",
       "base_url": "https://api.bcra.gob.ar",
       "kind": "rest",
       "endpoints": "references/bcra.md",
       "added": "2026-10-28",
-      "verified": "2026-10-28"
+      "verified": "2026-12-22"
     },
     {
       "id": "criptoya",
