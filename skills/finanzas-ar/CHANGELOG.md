@@ -1,4 +1,10 @@
 # Changelog
+## 1.10.0 — 2026-12-22
+- bcra v3: added the new BCRA API "Estadísticas del Sector Externo – Evolución del mercado de cambios" (indicadorescambiarios v1.0, announced 2026-12-21) as endpoints of the existing bcra source, like the other BCRA APIs. Base https://api.bcra.gob.ar/indicadorescambiarios/v1, no auth. Monthly, from 2003-01.
+- Verified live 2026-12-22: /concepto, /balance?periodo=YYYYMM[&codigoConcepto=], /mercado?periodo=YYYYMM[&codigoConcepto=], /sectores?periodo=YYYYMM[&codigoSector=][&codigoConcepto=]. /sectores/maestro (documented sector master) returned HTTP 500 ERR002 on every try → unverified.
+- Caveats: /balance and /mercado latest month 2026-09, /sectores 2026-10 (October 2026 informe published 2026-11-27). Unpublished months: all-zero tree (/balance, /mercado) or [] (/sectores). /balance and /mercado in millones de USD, /sectores in USD (inferred). Responses have no {status, results} envelope. Bad periodo → 400 ERR001.
+- Routing: new rows for balance cambiario mensual, mercado de cambios por concepto and por sector. New rule for unpublished months and units.
+
 ## 1.9.0 — 2026-12-19
 - Added datosgobar (v1): portal nacional de datos abiertos datos.gob.ar, relaunched 2026-12-18 on CKAN 2.11.5. CKAN Action API https://datos.gob.ar/api/3/action (status_show, organization_list, group_list, package_search, package_show, resource_show, datastore_search) and Series de Tiempo API https://apis.datos.gob.ar/series/api (/search/, /series/). Public, no auth. Verified live 2026-12-19: 1212 datasets, 45 organismos; datastore_search works even when datastore_active is false.
 - Caveats: Python urllib default User-Agent gets HTTP 403 (curl OK); large package_search responses can be truncated (rows ≤ 25–50); datastore can lag the CSV; series lag ~2–3 months (IPC to 2026-10, daily FX to 2026-09/10); /search ranking weak and ignores dataset_id/ids. datastore_search_sql unverified.
