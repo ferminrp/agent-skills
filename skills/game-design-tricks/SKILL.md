@@ -1,31 +1,62 @@
 ---
 name: game-design-tricks
 description: >
-  Apply 20 proven game design tricks to make gameplay more fun, engaging, or
-  addictive. Use when designing or improving a game, adding game mechanics,
-  reviewing a game's design for fun/engagement gaps, balancing risk/reward,
-  pacing, progression, retries, combos, or systemic interactions. Also use when
-  the user asks how to make a game more fun, stickier, or more replayable, or
-  mentions game feel, juice, tension and release, or similar design goals.
+  Apply 20 proven game design tricks and one-page system maps to make gameplay
+  more fun, or to plan and audit a game's systems, economy, progression, and
+  loops. Use when designing or improving a game, adding mechanics, reviewing
+  fun/engagement gaps, balancing risk/reward, pacing, progression, retries,
+  combos, or systemic interactions. Also use when planning a game on one page,
+  mapping systems/economy/progression before build, auditing an existing game
+  or codebase for design surprises, or when the user asks how to make a game
+  more fun, stickier, or more replayable, or mentions game feel, juice, tension
+  and release, core loop, or design docs on the wall.
 ---
 
 # Game Design Tricks
 
-20 game design tricks that make games fun. Credit: [@gognaa](https://x.com/gognaa/status/2137959034422776174) ("Game Mechanics That Make Games Fun").
+Two complementary toolkits:
 
-Full write-ups (abstract, build steps, AI paste prompt, example game, common mistake) live in [references/tricks.md](references/tricks.md). Do not invent tricks or change the numbers/values in that file.
+1. **One-page design maps.** Index systems, then draw only the pages you choose (economy, progression, loops, levels, UI gates). Credit: [@1DavidNorman](https://x.com/1DavidNorman/status/2138721824376512559).
+2. **20 fun tricks.** Moment-to-moment mechanics that raise engagement. Credit: [@gognaa](https://x.com/gognaa/status/2137959034422776174).
+
+Full map instructions live in [references/design-maps.md](references/design-maps.md). Full trick write-ups live in [references/tricks.md](references/tricks.md). Do not invent maps or tricks, and do not change the numbers/values in those files.
 
 ## How to use
 
-1. **Diagnose the game.** What is weak — tension, replayability, mastery, agency, pacing, or social/competitive pull?
-2. **Pick 1–3 fitting tricks** from the index below. Prefer ones that match the genre and the problem; do not stack everything at once.
-3. **Implement with the build steps** in the reference for each chosen trick. Use the "Paste this into your AI" prompt as a starting brief, then adapt to the project's stack and constraints.
-4. **Avoid the common mistake** listed for each trick. Playtest the numbers (windows, timers, ratios) rather than shipping the example values blindly.
-5. **Preserve player agency.** Safe options, visible cues, and fair counters matter as much as the reward itself.
+1. **Map before you decorate.** If the game is new, underspecified, or you are auditing an existing build, run the design-map workflow first: index systems by ID → ask which IDs to expand → wait → draw only those one-pagers → cold-read them. See [design-maps.md](references/design-maps.md).
+2. **Diagnose feel.** What is weak: tension, replayability, mastery, agency, pacing, or social/competitive pull?
+3. **Pick 1-3 fitting tricks** from the index below. Prefer ones that match the genre and the gaps the maps exposed. Do not stack everything at once.
+4. **Implement with the build steps** in [tricks.md](references/tricks.md). Use each trick's "Paste this into your AI" prompt as a starting brief, then adapt to the project's stack.
+5. **Avoid the common mistake** listed for each trick. Playtest the numbers rather than shipping example values blindly.
+6. **Preserve player agency.** Safe options, visible cues, and fair counters matter as much as the reward itself.
 
-When reviewing an existing design, map each major loop to the index and flag missing or misapplied tricks with the matching common mistake.
+When reviewing an existing design, map each major loop with the design-map guides, then flag missing or misapplied tricks with the matching common mistake.
 
-## Index
+## Design map index
+
+| # | Guide | One-line idea |
+|---|-------|---------------|
+| 0 | [Index the game systems](references/design-maps.md#0-index-the-game-systems) | ID every system, own one rule, ask which pages to draw |
+| 1 | [Anatomy of a one-pager](references/design-maps.md#1-anatomy-of-a-game-one-pager) | Reader, question title, drawing, two cases, one decision |
+| 2 | [Map player progression](references/design-maps.md#2-map-player-progression) | Timeline with branches; flag late prerequisites |
+| 3 | [Which picture fits](references/design-maps.md#3-which-picture-fits-the-question) | Pick flowchart, storyboard, map, network, or matrix |
+| 4 | [Interface sketch to screen](references/design-maps.md#4-interface-from-sketch-to-screen) | Before/after UI with preview, limit, recovery |
+| 5 | [Loop that changes](references/design-maps.md#5-show-a-loop-that-changes) | Cue → check → response → return; trace two turns |
+| 6 | [Entrances and exits](references/design-maps.md#6-route-every-entrance-and-exit) | Origin label through a shared activity |
+| 7 | [Mission on the map](references/design-maps.md#7-put-the-mission-on-the-map) | Numbered places and acts; verify the return |
+| 8 | [Time under the terrain](references/design-maps.md#8-put-time-under-the-terrain) | Align routes with a time strip and tool gates |
+| 9 | [Two possible futures](references/design-maps.md#9-compare-two-possible-futures) | Same start, two strategies, shortages and trades |
+| 10 | [Storyboard the change](references/design-maps.md#10-storyboard-the-change-in-play) | Six tutorial beats; second use without the hint |
+| 11 | [Draw a fair attack](references/design-maps.md#11-draw-a-fair-attack) | Reach + frames + clearance math |
+| 12 | [Resource to its limit](references/design-maps.md#12-follow-one-resource-to-its-limit) | Rates, capacities, bottleneck, time-to-full |
+| 13 | [Roster matrix](references/design-maps.md#13-plan-a-roster-with-a-matrix) | Habitats × roles; gaps vs missing briefs |
+| 14 | [Interaction rules](references/design-maps.md#14-find-missing-interaction-rules) | Actions × targets; turn cells into tests |
+| 15 | [Thresholds and branches](references/design-maps.md#15-show-thresholds-and-branches) | Reach vs spend; exclusive choices |
+| 16 | [When a grid is too big](references/design-maps.md#16-when-a-grid-gets-too-big) | Collapse only when outcomes and futures match |
+| 17 | [Each system its page](references/design-maps.md#17-give-each-system-its-own-page) | Overview verdict; change one input and trace |
+| 18 | [Cold-read the page](references/design-maps.md#18-test-the-page-without-narrating-it) | Answer from the page alone; fix draw vs rule |
+
+## Fun trick index
 
 | # | Trick | One-line idea |
 |---|-------|---------------|
@@ -52,4 +83,5 @@ When reviewing an existing design, map each major loop to the index and flag mis
 
 ## Credit
 
-Source: [@gognaa on X](https://x.com/gognaa/status/2137959034422776174) — "Game Mechanics That Make Games Fun" (20-image post). Content transcribed into this skill; keep English wording and values faithful to that source.
+- Maps: [@1DavidNorman on X](https://x.com/1DavidNorman/status/2138721824376512559). One-page system maps (method by Stone Librande). Distilled into agent instructions in [design-maps.md](references/design-maps.md).
+- Tricks: [@gognaa on X](https://x.com/gognaa/status/2137959034422776174). "Game Mechanics That Make Games Fun" (20-image post). Keep English wording and values in [tricks.md](references/tricks.md) faithful to that source.
