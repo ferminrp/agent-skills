@@ -17,7 +17,7 @@ A collection of skills for AI coding agents (Claude Code, Cursor, etc.) that ext
 | [product-shaping](skills/product-shaping/) | Guided process for shaping product ideas and specs by surfacing unknowns through research, brainstorm, prototypes, and interviews before anything gets built |
 | [tvmaze-series-tracker](skills/tvmaze-series-tracker/) | Track favorite TV shows via TVmaze: confirm-before-add (poster + synopsis), list/upcoming, silent daily air-day alerts |
 | [feature-video](skills/feature-video/) | Ship a 30–60 s feature demo MP4 from real Playwright UI captures, project brand config, and Remotion (brief → storyboard → QA contact sheet → render) |
-| [game-design-tricks](skills/game-design-tricks/) | Apply 20 game design tricks (risk/reward, combos, pacing, retries, synergies, and more) when designing or improving gameplay for fun and engagement |
+| [game-design-tricks](skills/game-design-tricks/) | Map game systems/economy/progression on one page, then apply 20 fun tricks (risk/reward, combos, pacing, retries, synergies) when designing or auditing gameplay |
 
 ## Installation
 
